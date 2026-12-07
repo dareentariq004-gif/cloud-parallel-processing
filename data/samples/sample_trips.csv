@@ -1,0 +1,7 @@
+
+trip_id,passenger_count,trip_distance,fare_amount
+1,1,2.5,12.5
+2,2,5.0,22.0
+3,1,1.8,9.5
+4,3,8.2,35.0
+5,2,3.4,16.0

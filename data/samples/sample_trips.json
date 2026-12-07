@@ -1,0 +1,6 @@
+
+{"trip_id":1,"passenger_count":1,"trip_distance":2.5,"fare_amount":12.5}
+{"trip_id":2,"passenger_count":2,"trip_distance":5.0,"fare_amount":22.0}
+{"trip_id":3,"passenger_count":1,"trip_distance":1.8,"fare_amount":9.5}
+{"trip_id":4,"passenger_count":3,"trip_distance":8.2,"fare_amount":35.0}
+{"trip_id":5,"passenger_count":2,"trip_distance":3.4,"fare_amount":16.0}
