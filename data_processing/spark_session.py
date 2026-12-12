@@ -15,6 +15,9 @@ def create_spark_session(
 
     spark = builder.getOrCreate()
 
-    spark.sparkContext.setLogLevel(log_level)
+    try:
+        spark.sparkContext.setLogLevel(log_level)
+    except (AttributeError, NotImplementedError):
+        print("SparkContext is unavailable in this environment.")
 
     return spark

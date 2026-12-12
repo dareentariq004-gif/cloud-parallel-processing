@@ -118,3 +118,93 @@ runtime configuration.
 ## Development Cost
 
 0 USD
+---
+
+## Cloud Compatibility — Databricks Serverless
+
+### Date
+
+12/12/2026
+
+### Cloud Environment
+
+- Platform: Databricks Free Edition
+- Compute: Serverless
+- Python Version: 3.12.3
+- PySpark Version: 4.3.0.dev0
+- Spark Version: 4.2.0
+
+### Compatibility Issue
+
+The original Spark session module used:
+
+    spark.sparkContext.setLogLevel(log_level)
+
+Databricks Serverless does not support direct access
+to SparkContext.
+
+This caused the following error:
+
+    JVM_ATTRIBUTE_NOT_SUPPORTED
+
+### Implemented Solution
+
+The SparkContext configuration was placed inside
+a try-except block:
+
+    try:
+        spark.sparkContext.setLogLevel(log_level)
+    except (AttributeError, NotImplementedError):
+        print("SparkContext is unavailable in this environment.")
+
+This allows the Spark session to be returned even
+when SparkContext is unavailable.
+
+The original function name, parameters, and return
+type remain unchanged.
+
+### Local Compatibility Testing
+
+The updated module was tested using:
+
+    python -m tests.test_spark_session
+
+| Test | Status |
+|---|---|
+| SparkSession Creation | PASS |
+| Application Name | PASS |
+| Master Configuration | PASS |
+| Default Parallelism | PASS |
+| Data Processing | PASS |
+
+Total Tests: 5
+Passed Tests: 5
+Failed Tests: 0
+
+### Cloud Compatibility Testing
+
+The proposed solution was tested experimentally
+in a Databricks notebook.
+
+- Spark Session Creation: PASS
+- DataFrame Creation: PASS
+- Row Count Validation: PASS
+- Expected Row Count: 10
+- Actual Row Count: 10
+
+### Limitations
+
+- SparkContext remains unsupported on Serverless.
+- Local and cloud library versions are different.
+- The updated repository module requires a final
+  cloud integration test after synchronization.
+- Distributed scalability testing is not covered
+  by this compatibility test.
+
+### Current Status
+
+- Local Compatibility: PASSED
+- Experimental Cloud Compatibility: PASSED
+- GitHub Update: PENDING
+- Final Cloud Integration Test: PENDING
+- Additional Cost: 0 USD
