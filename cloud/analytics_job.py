@@ -670,7 +670,7 @@ def main():
     if operation == "Data Preprocessing":
         df = preprocess_data(df)
         cleaned_path = OUTPUT_ROOT + uuid4().hex + "_prepared.parquet"
-        df.write.mode("errorifexists").parquet(cleaned_path)
+        df.write.parquet(cleaned_path)
 
     # Five useful measures, calculated by Darin's original profiling functions.
     measures = profile_data(df)
