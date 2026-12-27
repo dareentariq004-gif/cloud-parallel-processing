@@ -1,0 +1,6 @@
+command: ["streamlit", "run", "application/app.py", "--server.address", "0.0.0.0", "--server.port", "$DATABRICKS_APP_PORT"]
+env:
+  - name: STREAMLIT_GATHER_USAGE_STATS
+    value: "false"
+  - name: PYTHONPATH
+    value: "/app/python/source_code"
